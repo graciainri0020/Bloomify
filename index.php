@@ -1,282 +1,118 @@
-<?php
-$pageTitle = 'Home';
+<!-- =========================
+     BLOOMIFY HERO SECTION
+========================= -->
 
-require 'includes/header.php';
-require_once 'includes/product_image.php';
-?>
+<section class="bloomify-hero">
 
-<!-- ================= HERO SECTION ================= -->
-<section class="hero">
-    <div class="container">
-        <div class="row align-items-center g-5">
+    <div class="hero-container">
 
-            <!-- HERO TEXT -->
-            <div class="col-lg-6 hero-copy">
+        <!-- BAGIAN KIRI: TEXT -->
+        <div class="hero-content">
 
-                <div class="eyebrow mb-3">
-                    A little something, beautifully made
-                </div>
+            <div class="hero-eyebrow">
+                A LITTLE SOMETHING, BEAUTIFULLY MADE
+                <span></span>
+            </div>
 
-                <h1>
-                    Flowers That Speak<br>
-                    From The Heart
-                </h1>
+            <h1 class="hero-title">
+                Flowers That<br>
+                Speak<br>
+                From The
+                <span class="hero-heart">Heart</span>
+            </h1>
 
-                <p class="my-4">
-                    Discover beautiful bouquets made to celebrate
-                    every special moment. Find the perfect flowers
-                    for someone you love.
-                </p>
+            <p class="hero-description">
+                Discover beautiful bouquets made to celebrate
+                every special moment. Find the perfect flowers
+                for someone you love.
+            </p>
 
-                <a class="btn btn-bloom me-2" href="shop.php">
+            <!-- BUTTON -->
+            <div class="hero-buttons">
+
+                <a href="shop.php" class="hero-btn-primary">
                     Shop Now
+                    <span>→</span>
                 </a>
 
-                <a class="btn btn-outline-bloom" href="custom.php">
+                <a href="custom_bouquet.php"
+                   class="hero-btn-secondary">
                     Create Your Bouquet
                 </a>
 
             </div>
 
-            <!-- HERO IMAGE -->
-            <div class="col-lg-6">
+            <!-- SERVICE FEATURES -->
+            <div class="hero-features">
 
-                <div class="hero-photo-frame">
-
-                    <img
-                        class="hero-img"
-                        src="assets/images/hero-bloomify.jpg"
-                        alt="Bloomify floral bouquet"
-                    >
-
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- ================= SHOP BY OCCASION ================= -->
-<section class="section">
-    <div class="container">
-
-        <div class="section-heading">
-            <div class="eyebrow">Find your flowers</div>
-            <h2>Shop by Occasion</h2>
-        </div>
-
-        <div class="row g-3">
-
-            <?php
-            foreach ([
-                ['Rose Bouquet', 'pink-serenity.jpg'],
-                ['Graduation Bouquet', 'graduation-bloom.jpg'],
-                ['Birthday Bouquet', 'birthday-blush.jpg'],
-                ['Money Bouquet', 'luxury-money.jpg'],
-                ['Snack Bouquet', 'sweet-treat.jpg'],
-                ['Premium Bouquet', 'white-elegance.jpg']
-            ] as $cat):
-            ?>
-
-                <div class="col-6 col-lg-2">
-
-                    <a
-                        class="category-card d-block"
-                        href="shop.php?category=<?= urlencode($cat[0]) ?>"
-                    >
-
-                        <img
-                            src="<?= e(product_image($cat[1])) ?>"
-                            alt="<?= e($cat[0]) ?>"
-                        >
-
-                        <div class="category-label">
-                            <?= e($cat[0]) ?>
-                        </div>
-
-                    </a>
-
-                </div>
-
-            <?php endforeach; ?>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- ================= BEST SELLERS ================= -->
-<section class="section pt-0">
-    <div class="container">
-
-        <div class="section-heading">
-
-            <div class="eyebrow">Loved by many</div>
-
-            <h2>Best Sellers</h2>
-
-            <p>
-                Our most-loved blooms, made to make someone smile.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <?php
-            $q = $pdo->query("
-                SELECT p.*, c.name category
-                FROM products p
-                JOIN categories c ON c.id = p.category_id
-                ORDER BY p.id
-                LIMIT 8
-            ");
-
-            while ($p = $q->fetch()):
-                require 'includes/product_image.php';
-            ?>
-
-                <div class="col-6 col-lg-3">
-
-                    <?php include 'includes/product_card.php'; ?>
-
-                </div>
-
-            <?php endwhile; ?>
-
-        </div>
-
-        <div class="text-center mt-4">
-
-            <a class="btn btn-outline-bloom" href="shop.php">
-                Explore all bouquets
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= PROMOTION ================= -->
-<section class="section">
-    <div class="container">
-
-        <div class="promo row align-items-center">
-
-            <div class="col-md-8">
-
-                <div class="eyebrow">Made with love</div>
-
-                <h2 class="section-title">
-                    Make Every Moment Bloom
-                </h2>
-
-                <p>
-                    Special flowers for your special someone.
-                </p>
-
-            </div>
-
-            <div class="col-md-4 text-md-end">
-
-                <a class="btn btn-bloom" href="shop.php">
-                    Explore Collection
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= WHY CHOOSE BLOOMIFY ================= -->
-<section class="section">
-    <div class="container">
-
-        <div class="section-heading">
-            <h2>Why Choose Bloomify</h2>
-        </div>
-
-        <div class="row text-center g-4">
-
-            <?php
-            foreach ([
-                ['✿', 'Fresh & Beautiful Flowers'],
-                ['♡', 'Personalized Bouquet'],
-                ['🎀', 'Carefully Wrapped with Love'],
-                ['✧', 'Easy Online Ordering']
-            ] as $f):
-            ?>
-
-                <div class="col-6 col-lg-3">
+                <div class="hero-feature">
 
                     <div class="feature-icon">
-                        <?= $f[0] ?>
+                        <i class="bi bi-truck"></i>
                     </div>
 
-                    <h6 class="mt-3">
-                        <?= $f[1] ?>
-                    </h6>
-
-                </div>
-
-            <?php endforeach; ?>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ================= TESTIMONIALS ================= -->
-<section class="section">
-    <div class="container">
-
-        <div class="section-heading">
-
-            <h2>Kind Words</h2>
-
-            <p>
-                Little notes from our Bloomify community
-            </p>
-
-        </div>
-
-        <div class="row g-3">
-
-            <?php
-            foreach ([
-                '“The bouquet was absolutely beautiful!”',
-                '“Perfect graduation gift. Loved the packaging.”',
-                '“The custom bouquet was exactly what I wanted.”'
-            ] as $t):
-            ?>
-
-                <div class="col-md-4">
-
-                    <div class="testimonial">
-
-                        <?= $t ?>
-
-                        <div class="mt-3 text-muted small">
-                            — Bloomify customer (sample testimonial)
-                        </div>
-
+                    <div>
+                        <h4>Fast Delivery</h4>
+                        <p>Safe & on time</p>
                     </div>
 
                 </div>
 
-            <?php endforeach; ?>
+                <div class="hero-feature">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+
+                    <div>
+                        <h4>Fresh Flowers</h4>
+                        <p>Always selected</p>
+                    </div>
+
+                </div>
+
+                <div class="hero-feature">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-gift"></i>
+                    </div>
+
+                    <div>
+                        <h4>Custom Bouquet</h4>
+                        <p>For your special moment</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BAGIAN KANAN: FOTO BUKET -->
+        <div class="hero-visual">
+
+            <!-- FOTO BUKET NANTI DIMASUKKAN DI SINI -->
+
+            <div class="hero-photo-frame">
+
+              <img src="../assets/images/hero-bloomify.jpg"
+     alt="Bloomify floral bouquet"
+     class="hero-image">
+
+            </div>
+
+            <!-- DEKORASI -->
+            <div class="hero-decoration hero-decoration-one">
+                ✿
+            </div>
+
+            <div class="hero-decoration hero-decoration-two">
+                ♡
+            </div>
 
         </div>
 
     </div>
+
 </section>
-
-
-<?php require 'includes/footer.php'; ?>
