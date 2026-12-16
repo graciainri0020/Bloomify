@@ -1,0 +1,1 @@
+<?php require 'includes/functions.php';require_login();$pdo->prepare("DELETE FROM wishlist WHERE user_id=? AND product_id=?")->execute([user()['id'],(int)$_GET['id']]);flash('Produk dihapus dari wishlist.');header('Location: wishlist.php');exit;?>

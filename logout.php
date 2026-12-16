@@ -1,0 +1,1 @@
+<?php require 'includes/functions.php';unset($_SESSION['user']);session_regenerate_id(true);flash('Anda telah logout.');header('Location: index.php');exit;?>

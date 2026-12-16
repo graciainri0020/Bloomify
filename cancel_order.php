@@ -1,0 +1,1 @@
+<?php require 'includes/functions.php';require_login();$q=$pdo->prepare("UPDATE orders SET status='Cancelled' WHERE id=? AND user_id=? AND status='Pending'");$q->execute([(int)($_GET['id']??0),user()['id']]);flash($q->rowCount()?'Pesanan dibatalkan.':'Pesanan tidak dapat dibatalkan.');header('Location: orders.php');exit;?>
